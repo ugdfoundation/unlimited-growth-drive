@@ -2691,6 +2691,7 @@ const WORK_CASES=[
      problem:'A detailing business wanted a steady flow of local customers asking for quotes and bookings — straight from Facebook & Instagram. (Aug 8 – Nov 6, 2026)',
      did:['Messaging campaigns so customers can tap and start a chat right from the ad','Interior detailing offers that brought in 1,299 conversations at $3.03 each','Tested ABO vs. CBO setups and moved budget to what got the cheapest conversations'],quote:''}
   ];
+const WSLUG={"sdb-website": "same-day-bumper-website", "carstar-xpress": "carstar-xpress-collision-website", "pristine-collision": "pristine-collision-website", "same-day-bumper": "same-day-bumper-google-ads", "same-day-bumper-90d": "same-day-bumper-google-ads-3-months", "paterson-collision": "collision-shop-paterson-nj-google-ads", "roadside-assist": "roadside-assistance-google-ads", "detailing-meta": "auto-detailing-meta-ads"};
 const esc=t=>String(t).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
 const SV={google:["Google Ads","#4285F4"],meta:["Meta Ads","#0467DF"],web:["Website","#93308F"]};
 const ARR='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
@@ -2711,7 +2712,7 @@ function open(i){const c=WORK_CASES[i],sv=SV[c.service]||SV.google,web=c.service
  body.innerHTML=`<div class="wkm-h" style="--ac:${sv[1]}"><span class="wk-badge">${sv[0]}</span><h3 id="wkmT">${esc(c.name)}</h3><p>${esc(c.type)}</p>
   <div class="wkm-st"><span><b>${esc(c.metric)}</b>${esc(c.metricLabel)}</span>${c.stats.map(s=>`<span><b>${esc(s[0])}</b>${esc(s[1])}</span>`).join("")}</div></div>
   <div class="wkm-g"><div><h4>The goal</h4><p>${esc(c.problem)}</p><h4>What we did</h4><ul>${c.did.map(d=>`<li><i>${CK}</i>${esc(d)}</li>`).join("")}</ul>${c.quote?`<blockquote>${c.quote}</blockquote>`:""}
-  <a class="btn btn-gold" href="https://calendly.com/unlimitedgrowthdrive/free-growth-strategy-call" target="_blank" rel="noopener">Get results like this</a></div>
+  <a class="btn btn-gold" href="https://calendly.com/unlimitedgrowthdrive/free-growth-strategy-call" target="_blank" rel="noopener">Get results like this</a><a class="btn btn-ghost" href="/work/${WSLUG[c.id]}" style="margin-left:8px">Read the full case study</a></div>
   <div class="wkm-imgs">${c.images.map(im=>im.scroll?`<div class="wkm-site"><span class="wk-chrome"><i></i><i></i><i></i>${c.url?`<em>${esc(c.url)}</em>`:""}</span><div class="wkm-sv"><img src="${im.scroll}" alt="${esc(c.name)} full website" loading="lazy"></div></div>`:`<figure><img src="${im.src}" alt="${esc(c.name)} ${sv[0]} dashboard screenshot" loading="lazy"></figure>`).join("")}<small class="wkm-note">${web?"Scroll inside the frame to see the full page.":"Screenshots from the client's ad account. Some account details are blurred for privacy."}</small></div></div>`;
  M.hidden=false;document.documentElement.style.overflow="hidden";requestAnimationFrame(()=>M.classList.add("on"));M.querySelector(".wk-x").focus();}
 function close(){M.classList.remove("on");document.documentElement.style.overflow="";setTimeout(()=>{M.hidden=true;body.innerHTML=""},250);if(last)last.focus();}
